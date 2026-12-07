@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Mahara 3D Portfolio</title>
+<meta name="description" content="Abhishek Mahara: full stack engineer building web apps, automation and BI dashboards for healthcare and business teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --panel:rgba(14,22,40,.72); --ink:#eaf0ff; --muted:#a3b1cc; --line:rgba(160,185,235,.2);
+  --coral:#ff5d3a; --ice:#7cc4ff; --gold:#ffd166;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 50% at 78% 18%,rgba(255,93,58,.16),transparent 70%),radial-gradient(50% 50% at 10% 80%,rgba(124,196,255,.12),transparent 70%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="glow"></div>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(7,11,20,.6);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 20px var(--display);text-decoration:none;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--coral)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:500 13px var(--mono)}
+.nav ul a{text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav ul a:hover{color:var(--ink);border-color:var(--coral)}
+@media (max-width:640px){.nav ul li:nth-child(n+4){display:none}.nav ul{gap:14px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">AM<i>.</i></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<style>
+.hero{padding:140px 0 70px;min-height:620px}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--muted);border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%,100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.who{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.avatar{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;border:2px solid var(--coral);box-shadow:0 0 0 6px rgba(255,93,58,.15);background:linear-gradient(135deg,#1c2f55,#0e1830);flex:none}
+.avatar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 30px var(--display);color:var(--gold)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero h1{font-size:clamp(46px,9vw,108px);line-height:.96;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px;max-width:9.5ch}
+.grad{background:linear-gradient(95deg,var(--coral),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:52ch;font-size:clamp(18px,2.2vw,21px);color:var(--muted);margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font:700 15px var(--body);padding:14px 24px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--ice)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#150703}
+.btn.primary:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:60px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;backdrop-filter:blur(8px)}
+.stat b{display:block;font:800 clamp(30px,5vw,42px)/1 var(--display);letter-spacing:-.03em}
+.stat span{font:400 12.5px var(--mono);color:var(--muted)}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div class="who">
+    <div class="avatar"><span>AM</span><img src="photo.jpg" alt="Portrait of Abhishek Mahara" width="96" height="96" onerror="this.remove()"></div>
+    <span class="tag"><i class="dot"></i>Open for freelance projects</span>
+  </div>
+  <h1>I build software that <span class="grad">runs the work.</span></h1>
+  <p class="lead">I'm Abhishek Mahara, a full stack engineer from Haldwani, India. Web apps, workflow automation and live dashboards for healthcare and business teams.</p>
+  <div class="cta"><a class="btn primary" href="#contact">Start a project</a><a class="btn" href="#work">See my work</a><a class="btn" href="Abhishek-Mahara-Resume.pdf" download>Download resume</a></div>
+  <div class="stats">
+    <div class="stat"><b>3+</b><span>years in IT</span></div>
+    <div class="stat"><b>2.5</b><span>years owning client rollouts</span></div>
+    <div class="stat"><b>6+</b><span>client tenants supported</span></div>
+    <div class="stat"><b>9+</b><span>people per release team</span></div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding:84px 0}
+.kicker{font:500 13px var(--mono);color:var(--coral);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.sec h2{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.035em;margin-bottom:12px;max-width:17ch}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;perspective:1000px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .15s ease-out,border-color .25s;will-change:transform}
+.card:hover{border-color:var(--ice)}
+.card .no{font:500 13px var(--mono);color:var(--gold);margin-bottom:14px;display:block}
+.card h3{font-size:22px;letter-spacing:-.02em;margin-bottom:10px;transform:translateZ(30px)}
+.card p{margin:0 0 18px;color:var(--muted);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:500 12px var(--mono);padding:5px 10px;border-radius:7px;background:rgba(124,196,255,.1);border:1px solid rgba(124,196,255,.25);color:var(--ice)}
+</style>
+<section class="sec" id="work"><div class="wrap">
+  <div class="kicker">01 / Selected work</div>
+  <h2>Things I have built and shipped</h2>
+  <p class="sub">Real systems used by care teams every day. Move your cursor over a card to tilt it.</p>
+  <div class="grid">
+    <article class="card tilt"><span class="no">PROJECT 01</span><h3>Multi-tenant care platform</h3><p>Configured and extended one shared platform for several healthcare organisations: dynamic intake forms, data views, role dashboards, notifications and workflows, tuned per client yet standard underneath.</p><ul class="chips"><li>Angular</li><li>C# / ASP.NET Core</li><li>SQL Server</li><li>SurveyJS</li></ul></article>
+    <article class="card tilt"><span class="no">PROJECT 02</span><h3>Chart and board builder</h3><p>A feature that turns a JSON definition into charts and analytics boards, so a new report ships as configuration instead of new code.</p><ul class="chips"><li>Angular</li><li>SQL</li><li>JSON schema</li><li>Dashboards</li></ul></article>
+    <article class="card tilt"><span class="no">PROJECT 03</span><h3>Cloud workflows and migration</h3><p>Production Azure Logic Apps triggered by the platform that call its REST API and email an alert on failure. Used for bulk member loads and keeping systems in sync.</p><ul class="chips"><li>Azure Logic Apps</li><li>REST APIs</li><li>Power Automate</li><li>HL7 aware</li></ul></article>
+    <article class="card tilt"><span class="no">PROJECT 04</span><h3>Reporting and BI</h3><p>SQL Server reports, Power BI models with DAX and role-specific dashboards that give managers and care teams the numbers without asking for exports.</p><ul class="chips"><li>Power BI</li><li>DAX</li><li>SQL Server</li><li>PostgreSQL</li></ul></article>
+  </div>
+</div></section>
+
+<style>
+.orbit-stage{height:360px;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:hidden;margin:6px 0 30px;border:1px solid var(--line);border-radius:20px;background:var(--panel);backdrop-filter:blur(8px)}
+.orbit{position:relative;width:150px;height:56px;transform-style:preserve-3d;transform:rotateX(-14deg);animation:spin 26s linear infinite}
+.orbit:hover{animation-play-state:paused}
+@keyframes spin{to{transform:rotateX(-14deg) rotateY(360deg)}}
+.orbit span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px var(--mono);border-radius:12px;background:linear-gradient(135deg,rgba(255,93,58,.9),rgba(255,209,102,.9));color:#150703;transform:rotateY(calc(var(--i) * 30deg)) translateZ(var(--r,260px));white-space:nowrap}
+.orbit span:nth-child(even){background:linear-gradient(135deg,#7cc4ff,#c4e3ff)}
+@media (max-width:600px){.orbit{--r:150px}.orbit-stage{height:300px}.orbit{width:120px;height:48px}.orbit span{font-size:12px}}
+.skillgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.sg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sg h3{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+</style>
+<section class="sec" id="skills"><div class="wrap">
+  <div class="kicker">02 / Skills</div>
+  <h2>My toolkit, in orbit</h2>
+  <p class="sub">The tools I use every day. Hover over the ring to pause it.</p>
+  <div class="orbit-stage" aria-hidden="true"><div class="orbit" id="orbit">
+    <span style="--i:0">Angular</span><span style="--i:1">C#</span><span style="--i:2">ASP.NET Core</span><span style="--i:3">Python</span><span style="--i:4">FastAPI</span><span style="--i:5">SQL Server</span><span style="--i:6">PostgreSQL</span><span style="--i:7">Power BI</span><span style="--i:8">DAX</span><span style="--i:9">Power Automate</span><span style="--i:10">Logic Apps</span><span style="--i:11">Docker</span>
+  </div></div>
+  <div class="skillgroups">
+    <div class="sg"><h3>Front end</h3><ul class="chips"><li>Angular</li><li>TypeScript</li><li>HTML / CSS</li><li>React basics</li></ul></div>
+    <div class="sg"><h3>Back end</h3><ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>Python</li><li>FastAPI</li></ul></div>
+    <div class="sg"><h3>Data</h3><ul class="chips"><li>SQL Server</li><li>PostgreSQL</li><li>Power BI</li><li>DAX</li></ul></div>
+    <div class="sg"><h3>Automation and cloud</h3><ul class="chips"><li>Power Automate</li><li>Azure Logic Apps</li><li>Docker</li><li>REST APIs</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.line{position:relative;display:grid;gap:18px;padding-left:34px}
+.line::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--coral),var(--ice))}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;backdrop-filter:blur(8px)}
+.step::before{content:"";position:absolute;left:-33px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--coral)}
+.step.now::before{background:var(--coral);box-shadow:0 0 0 6px rgba(255,93,58,.25)}
+.step b{font:500 12px var(--mono);color:var(--gold)}
+.step h3{font-size:20px;letter-spacing:-.02em;margin:4px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+</style>
+<section class="sec" id="journey"><div class="wrap">
+  <div class="kicker">03 / Journey</div>
+  <h2>From teaching to building</h2>
+  <p class="sub">Each step added something I use today: explaining clearly, writing code, automating work and owning delivery.</p>
+  <div class="line">
+    <div class="step now"><b>NOW</b><h3>Full stack engineer, healthcare technology</h3><p>C#, ASP.NET Core and Angular, plus client delivery: UAT, release coordination, requirement calls, proofs of concept and urgent fixes across several client tenants.</p></div>
+    <div class="step"><b>2025</b><h3>Front end engineer</h3><p>Angular interfaces, dashboards and a metadata-driven chart builder.</p></div>
+    <div class="step"><b>2024</b><h3>Automation specialist</h3><p>Power Automate, Power BI and SQL Server solutions for care programs.</p></div>
+    <div class="step"><b>2023</b><h3>Python developer</h3><p>Backend services and scripts in Python.</p></div>
+    <div class="step"><b>2022</b><h3>Computer science teacher</h3><p>Taught programming fundamentals. M.Sc. Computer Science, Kumaun University. MBA in Business Analytics and IT in progress (2027).</p></div>
+  </div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;perspective:1000px}
+.svc .card{border-top:3px solid var(--coral)}
+.svc .card:nth-child(2){border-top-color:var(--ice)}
+.svc .card:nth-child(3){border-top-color:var(--gold)}
+.svc .card p{margin:0}
+</style>
+<section class="sec" id="services"><div class="wrap">
+  <div class="kicker">04 / Services</div>
+  <h2>How I can help your business</h2>
+  <p class="sub">Small teams and growing companies. Clear scope, honest timelines.</p>
+  <div class="svc">
+    <div class="card tilt"><h3>Websites and web apps</h3><p>Business sites, landing pages and custom apps in Angular, React, PHP or WordPress, with your domain, SSL and affordable hosting set up.</p></div>
+    <div class="card tilt"><h3>Automation</h3><p>Replace repeated manual steps with Power Automate flows, Azure Logic Apps and Python scripts connecting your forms, email and systems.</p></div>
+    <div class="card tilt"><h3>Dashboards and reports</h3><p>Power BI and SQL reports that turn messy data into clear views your team checks every day.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{padding:96px 0 70px}
+.big{background:linear-gradient(135deg,rgba(255,93,58,.18),rgba(124,196,255,.14)),var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(28px,6vw,64px);backdrop-filter:blur(12px)}
+.big h2{max-width:13ch}
+.mail{display:inline-block;font:800 clamp(20px,4.2vw,36px) var(--display);letter-spacing:-.02em;word-break:break-all;text-decoration:none;border-bottom:3px solid var(--coral);padding-bottom:4px;transition:color .2s}
+.mail:hover{color:var(--gold)}
+.copy{display:block;margin-top:22px;font:700 14px var(--body);padding:11px 20px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--ice)}
+footer{padding:10px 0 40px;font:400 12.5px var(--mono);color:var(--muted)}
+</style>
+<section class="contact" id="contact"><div class="wrap"><div class="big">
+  <div class="kicker">05 / Contact</div>
+  <h2>Have a project in mind?</h2>
+  <p class="sub">Tell me what you need and I will reply with a clear plan, timeline and price.</p>
+  <a class="mail" href="mailto:abhishekmahara77@gmail.com">abhishekmahara77@gmail.com</a>
+  <button class="copy" id="copy" type="button">Copy email address</button>
+</div></div></section>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> Abhishek Mahara. Haldwani, Uttarakhand, India. Open to remote work.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var cb=document.getElementById('copy'),mail='abhishekmahara77@gmail.com';
+  cb.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(mail).then(function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email address'},1800)}).catch(function(){cb.textContent=mail})}catch(e){cb.textContent=mail}
+  });
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(pointer:fine)').matches;
+
+  if(fine&&!reduce){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateZ(8px)';
+      });
+      el.addEventListener('mouseleave',function(){el.style.transform=''});
+    });
+  }
+
+  var canvas=document.getElementById('scene');
+  if(!window.THREE){canvas.style.display='none';return}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true})}catch(e){canvas.style.display='none';return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(50,1,.1,100);
+  camera.position.z=8;
+
+  scene.add(new THREE.AmbientLight(0x8aa6d6,.7));
+  var l1=new THREE.PointLight(0xff5d3a,2.2,40);l1.position.set(5,4,6);scene.add(l1);
+  var l2=new THREE.PointLight(0x7cc4ff,2,40);l2.position.set(-6,-3,4);scene.add(l2);
+
+  var g=new THREE.Group();scene.add(g);
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,0),new THREE.MeshStandardMaterial({color:0x2a4a86,metalness:.55,roughness:.28,flatShading:true}));
+  g.add(core);
+  var wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.75,1),new THREE.MeshBasicMaterial({color:0xff5d3a,wireframe:true,transparent:true,opacity:.55}));
+  g.add(wire);
+  var ringA=new THREE.Mesh(new THREE.TorusGeometry(2.6,.018,8,160),new THREE.MeshBasicMaterial({color:0x7cc4ff,transparent:true,opacity:.8}));
+  ringA.rotation.x=Math.PI/2.4;g.add(ringA);
+  var ringB=new THREE.Mesh(new THREE.TorusGeometry(3.3,.014,8,160),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.6}));
+  ringB.rotation.set(Math.PI/3,.6,0);g.add(ringB);
+
+  var orbiters=[];
+  for(var i=0;i<10;i++){
+    var m=new THREE.Mesh(new THREE.OctahedronGeometry(.13+Math.random()*.1),new THREE.MeshStandardMaterial({color:i%2?0xffd166:0xff5d3a,flatShading:true,metalness:.3,roughness:.4}));
+    m.userData={a:Math.random()*6.28,r:2.3+Math.random()*1.4,s:.15+Math.random()*.3,t:Math.random()*2-1};
+    g.add(m);orbiters.push(m);
+  }
+
+  var N=900,pos=new Float32Array(N*3);
+  for(var k=0;k<N;k++){
+    var rr=7+Math.random()*16,th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1);
+    pos[k*3]=rr*Math.sin(ph)*Math.cos(th);pos[k*3+1]=rr*Math.sin(ph)*Math.sin(th);pos[k*3+2]=rr*Math.cos(ph)-4;
+  }
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbcd4ff,size:.045,transparent:true,opacity:.8}));
+  scene.add(stars);
+
+  var W=0,H=0,narrow=false;
+  function resize(){
+    W=window.innerWidth;H=window.innerHeight;narrow=W<820;
+    renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+    g.scale.setScalar(narrow?.62:1);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  var sp=0,spT=0,mx=0,my=0,tx=0,ty=0;
+  function onScroll(){var d=document.documentElement.scrollHeight-window.innerHeight;spT=d>0?window.scrollY/d:0}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('pointermove',function(e){tx=(e.clientX/W-.5);ty=(e.clientY/H-.5)});
+
+  var clock=new THREE.Clock();
+  function frame(){
+    var t=clock.getElapsedTime();
+    sp+=(spT-sp)*.06;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+    var side=narrow?0:Math.cos(sp*Math.PI*4)*2.9+0.4;
+    g.position.x+=((narrow?0:side)-g.position.x)*.08;
+    g.position.y=(narrow?1.6:0)+Math.sin(t*.6)*.18-sp*1.2;
+    g.rotation.y=t*.25+sp*Math.PI*5+mx*.8;
+    g.rotation.x=my*.6+sp*1.4;
+    wire.rotation.y=-t*.18;wire.rotation.x=t*.1;
+    core.rotation.y=t*.4;
+    ringA.rotation.z=t*.3;ringB.rotation.z=-t*.22;
+    orbiters.forEach(function(o){var u=o.userData,a=u.a+t*u.s;o.position.set(Math.cos(a)*u.r,Math.sin(a*1.3)*u.t*1.6,Math.sin(a)*u.r);o.rotation.x=t;o.rotation.y=t*.7});
+    stars.rotation.y=t*.012+sp*.8;stars.rotation.x=sp*.3;
+    l1.position.y=4-sp*8;
+    camera.position.z=8-sp*1.2;
+    renderer.render(scene,camera);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+  if(reduce){window.addEventListener('scroll',frame,{passive:true});window.addEventListener('resize',frame)}
+})();
+</script>
+</body>
+</html>
